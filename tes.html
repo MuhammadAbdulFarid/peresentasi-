@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flowchart Sistem Bahasa Isyarat</title>
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+    </script>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        background-color: #f0f0f0;
+      }
+      .card {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Flowchart Sistem Translate & Konversi Bahasa Isyarat</h2>
+      <pre class="mermaid">
+    graph TD
+        A([🚀 MULAI]) --> B[📷 Akses Kamera & Capture Video Stream]
+        B --> C[🧭 Ekstraksi Frame & Deteksi Landmarks MediaPipe]
+        C --> D[📐 Konversi ke Vektor Koordinat X, Y, Z]
+        D --> E[🧠 Klasifikasi Model AI: Prediksi Isyarat]
+        E --> F{📊 Skor Keyakinan > 80%?}
+        
+        F -- TIDAK --> G[⏳ Abaikan Frame / Tunggu Gerakan Jelas]
+        G --> B
+        
+        F -- YA --> H[📝 Penyusunan Kalimat - NLP Engine]
+        H --> I[🔊 Konversi Teks ke Suara - TTS Engine]
+        I --> J{{🎧 OUTPUT AUDIO: SPEAKER}}
+        J --> K{⏹️ Aplikasi Dimatikan?}
+        
+        K -- TIDAK --> B
+        K -- YA --> L([🏁 SELESAI])
+
+        %% Penerapan Style Warna sesuai permintaan sebelumnya
+        style A fill:#2ecc71,stroke:#333,color:#fff
+        style L fill:#e74c3c,stroke:#333,color:#fff
+        style F fill:#f1c40f,stroke:#333
+        style K fill:#f1c40f,stroke:#333
+        style J fill:#3498db,stroke:#333,color:#fff
+    </pre
+      >
+    </div>
+  </body>
+</html>
